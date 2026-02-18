@@ -1,0 +1,62 @@
+MERGE (ricardo:User {nome:'Ricardo', uuid: randomUUID()})
+MERGE (claudia:User {nome:'Claudia', uuid: randomUUID()})
+MERGE (maria:User {nome:'Maria', uuid: randomUUID()})
+MERGE (mauro:User {nome:'Mauro', uuid: randomUUID()})
+MERGE (sandra:User {nome:'Sandra', uuid: randomUUID()})
+MERGE (Paulo:User {nome:'Paulo', uuid: randomUUID()})
+
+MERGE(zoey:Series {nome:'Zoey e sua fantástica playlist', uuid: randomUUID()})
+MERGE(flash:Series {nome:'Flash', uuid: randomUUID()})
+MERGE(boston:Series {nome:'Boston Legal', uuid: randomUUID()})
+MERGE(glee:Series {nome:'Glee', uuid: randomUUID()})
+
+MERGE(escolha:Movie {nome:'A escolha perfeita 2', uuid: randomUUID()})
+MERGE(startrek:Movie {nome:'Star Trek 3', uuid: randomUUID()})
+MERGE(solteiroes:Movie {nome:'Três solteirões e um bebê', uuid: randomUUID()})
+
+MERGE(nimoy_actor:Actor {nome:'Leonard Nimoy', uuid: randomUUID()})
+MERGE(shatner:Actor {nome:'William Shatner', uuid: randomUUID()})
+MERGE(skylar:Actor {nome:'Skylar Astin', uuid: randomUUID()})
+MERGE(grant:Actor {nome:'Grant Gustin', uuid: randomUUID()})
+MERGE(banks_actor:Actor {nome:'Elizabeth Banks', uuid: randomUUID()})
+
+MERGE(nymoy_director: Director {nome:'Leonard Nimoy', uuid: randomUUID()})
+MERGE(banks_director: Director {nome:'Elizabeth Banks', uuid: randomUUID()})
+
+MERGE(comedia: Genre {nome:'Comédia', uuid: randomUUID()})
+MERGE(ficcao: Genre {nome:'Ficcção científica', uuid: randomUUID()})
+MERGE(drama: Genre {nome:'Drama', uuid: randomUUID()})
+MERGE(musical: Genre {nome:'Musical', uuid: randomUUID()})
+
+CREATE (zoey)-[:IN_GENRE]->(comedia)
+CREATE (zoey)-[:IN_GENRE]->(musical)
+CREATE (flash)-[:IN_GENRE]->(ficcao)
+CREATE (boston)-[:IN_GENRE]->(drama)
+CREATE (glee)-[:IN_GENRE]->(drama)
+CREATE (glee)-[:IN_GENRE]->(musical)
+CREATE (escolha)-[:IN_GENRE]->(comedia)
+CREATE (escolha)-[:IN_GENRE]->(musical)
+CREATE (startrek)-[:IN_GENRE]->(ficcao)
+CREATE (solteiroes)-[:IN_GENRE]->(comedia)
+
+CREATE (nimoy_director)-[:DIRECTED]->(startrek)
+CREATE (nimoy_director)-[:DIRECTED]->(solteiroes)
+CREATE (banks_director)-[:DIRECTED]->(escolha)
+
+CREATE (shatner)-[:ACTED_IN]->(boston)
+CREATE (shatner)-[:ACTED_IN]->(startrek)
+CREATE (nimoy_actor)-[:ACTED_IN]->(startrek)
+CREATE (skylar)-[:ACTED_IN]->(zoey)
+CREATE (skylar)-[:ACTED_IN]->(escolha)
+CREATE (grant)-[:ACTED_IN]->(flash)
+CREATE (grant)-[:ACTED_IN]->(glee)
+CREATE (banks_actor)-[:ACTED_IN]->(escolha)
+
+CREATE (ricardo)-[:WATCHED {rating:9.5}]->(zoey)
+CREATE (ricardo)-[:WATCHED {rating:7}]->(flash)
+CREATE (sandra)-[:WATCHED {rating:7.5}]->(glee)
+CREATE (claudia)-[:WATCHED {rating:5}]->(escolha)
+CREATE (maria)-[:WATCHED {rating:6.5}]->(startrek)
+
+
+
